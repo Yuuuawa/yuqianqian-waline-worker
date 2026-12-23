@@ -1,0 +1,13 @@
+name = "yuqianqian-waline"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[vars]
+SITE_URL = "https://orain0814-netizen.github.io/yuqianqian/"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "waline"
+database_id = "c805d74c-c10e-4707-b94a-7960966961b5"
+migrations_dir = "migrations"
