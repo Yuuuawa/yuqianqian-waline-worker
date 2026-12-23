@@ -1,0 +1,14 @@
+{
+  "name": "yuqianqian-waline-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler d1 migrations apply waline --remote && wrangler deploy"
+  },
+  "dependencies": {
+    "@waline/worker": "^0.3.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
