@@ -1,47 +1,46 @@
-CREATE TABLE IF NOT EXISTS wl_comment (
+CREATE TABLE IF NOT EXISTS wl_Comment (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  user_id INTEGER,
-  comment TEXT,
-  inserted_at DATETIME,
+  comment TEXT NOT NULL,
+  insertedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   ip TEXT,
   link TEXT,
   mail TEXT,
   nick TEXT,
   pid INTEGER,
   rid INTEGER,
-  sticky BIT,
+  sticky INTEGER,
   status TEXT,
   ua TEXT,
   url TEXT,
-  created_at DATETIME,
-  updated_at DATETIME,
-  like_count INTEGER DEFAULT 0
+  user_id INTEGER,
+  createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS wl_counter (
+CREATE TABLE IF NOT EXISTS wl_Counter (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  time INTEGER,
-  url TEXT,
+  time INTEGER NOT NULL DEFAULT 0,
+  url TEXT NOT NULL,
   title TEXT,
-  created_at DATETIME,
-  updated_at DATETIME,
-  reaction0 INTEGER DEFAULT 0,
-  reaction1 INTEGER DEFAULT 0,
-  reaction2 INTEGER DEFAULT 0,
-  reaction3 INTEGER DEFAULT 0,
-  reaction4 INTEGER DEFAULT 0,
-  reaction5 INTEGER DEFAULT 0,
-  reaction6 INTEGER DEFAULT 0,
-  reaction7 INTEGER DEFAULT 0,
-  reaction8 INTEGER DEFAULT 0
+  reaction0 INTEGER NOT NULL DEFAULT 0,
+  reaction1 INTEGER NOT NULL DEFAULT 0,
+  reaction2 INTEGER NOT NULL DEFAULT 0,
+  reaction3 INTEGER NOT NULL DEFAULT 0,
+  reaction4 INTEGER NOT NULL DEFAULT 0,
+  reaction5 INTEGER NOT NULL DEFAULT 0,
+  reaction6 INTEGER NOT NULL DEFAULT 0,
+  reaction7 INTEGER NOT NULL DEFAULT 0,
+  reaction8 INTEGER NOT NULL DEFAULT 0,
+  createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS wl_users (
+CREATE TABLE IF NOT EXISTS wl_Users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   display_name TEXT,
-  email TEXT,
-  password TEXT,
-  type TEXT,
+  email TEXT NOT NULL,
+  password TEXT NOT NULL,
+  type TEXT NOT NULL,
   label TEXT,
   url TEXT,
   avatar TEXT,
@@ -53,12 +52,13 @@ CREATE TABLE IF NOT EXISTS wl_users (
   qq TEXT,
   oidc TEXT,
   "2fa" TEXT,
-  created_at DATETIME,
-  updated_at DATETIME
+  createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE INDEX IF NOT EXISTS idx_wl_comment_url_status_rid ON wl_comment (url, status, rid);
-CREATE INDEX IF NOT EXISTS idx_wl_comment_user_id ON wl_comment (user_id);
-CREATE INDEX IF NOT EXISTS idx_wl_comment_mail ON wl_comment (mail);
-CREATE INDEX IF NOT EXISTS idx_wl_counter_url ON wl_counter (url);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_wl_users_email ON wl_users (email);
+CREATE INDEX IF NOT EXISTS wl_comment_url_status_rid_idx ON wl_Comment(url, status, rid);
+CREATE INDEX IF NOT EXISTS wl_comment_inserted_at_idx ON wl_Comment(insertedAt);
+CREATE INDEX IF NOT EXISTS wl_comment_mail_idx ON wl_Comment(mail);
+CREATE INDEX IF NOT EXISTS wl_comment_user_id_idx ON wl_Comment(user_id);
+CREATE UNIQUE INDEX IF NOT EXISTS wl_counter_url_idx ON wl_Counter(url);
+CREATE UNIQUE INDEX IF NOT EXISTS wl_users_email_idx ON wl_Users(email);
